@@ -11,12 +11,10 @@ function gasKind(row){return getCell(row,16).toUpperCase().replace(/\s+/g,' ').t
 function gasReserveEntries(row){return GAS_RESERVE_LABELS.map(([label,offset])=>[label,getCell(row,27+offset)])}
 function gasSummaryEntries(row){return [['Добыча за год',getCell(row,21)],['Закачка в пласт за год',getCell(row,25)]]}
 function gasInjectionEntries(row){return [['Закачка в пласт за год',getCell(row,25)],['Закачено в пласт с начала освоения',getCell(row,36)]]}
-function gasDevelopmentEntries(ds,row){return cellEntries(ds,row,33,39).filter((entry,i)=>i!==3)}
+function gasDevelopmentEntries(ds,row){return cellEntries(ds,row,33,39).filter(([label])=>!label.toLowerCase().includes('закачано в пласт с начала освоения'))}
 function gasSummaryRows(g,kind){return g.rows.filter(row=>!getCell(row,10)&&!getCell(row,9)&&gasKind(row)===kind)}
 function gasLayerRows(g,kind){return g.rows.filter(row=>(getCell(row,10)||getCell(row,9))&&gasKind(row)===kind)}
 const $=id=>document.getElementById(id);
-window.addEventListener('error',e=>{try{const t=$('toast');if(t){t.textContent='Ошибка приложения: '+(e.message||'неизвестная ошибка');t.classList.remove('hidden')}}catch(_){}});
-window.addEventListener('unhandledrejection',e=>{try{const t=$('toast');if(t){t.textContent='Ошибка приложения: '+(e.reason?.message||String(e.reason||'неизвестная ошибка'));t.classList.remove('hidden')}}catch(_){}});
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
 function allData(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function putData(v){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(v);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
