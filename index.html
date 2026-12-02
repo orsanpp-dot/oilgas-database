@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg">
+<title>Нефтегазовая база</title><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<header><div class="brand"><div class="brandmark">НГ</div><div><div class="brandtitle">Нефтегазовая база</div><div class="brandhint">Локальная справочная система</div></div></div><button id="manageBtn" class="iconbtn" aria-label="Управление данными">⚙</button></header>
+<main>
+<section id="homeView">
+ <div class="sectionhead"><div><div class="eyebrow">РАБОЧАЯ ОБЛАСТЬ</div><h1>Обзор месторождений</h1></div><span class="offline"><i></i> Локально</span></div>
+ <div class="panel yearpanel"><label for="yearSelect">Год данных</label><select id="yearSelect"><option value="2025">2025</option></select><div class="muted small" id="yearNote">Выберите год, чтобы открыть соответствующий набор файлов.</div></div>
+ <div class="resourcegrid" id="resourceStatus"></div>
+ <div class="fieldlabel">Поиск месторождения</div><div class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Название, недропользователь или субъект" autocomplete="off"></div>
+ <div class="resultshead"><span>Месторождения</span><span id="resultCount" class="muted small"></span></div><div id="fieldList" class="fieldlist"></div>
+ <div class="footnote">Данные хранятся на этом устройстве. Файлы не отправляются на сервер.</div>
+</section>
+<section id="detailView" class="hidden">
+ <button class="backbtn" id="backBtn">‹ Все месторождения</button>
+ <div id="detailContent"></div>
+</section>
+<section id="manageView" class="hidden">
+ <button class="backbtn" id="manageBack">‹ Назад</button><div class="eyebrow">АРХИВ И ИМПОРТ</div><h1>Управление данными</h1>
+ <div class="panel"><label for="manageYear">Год набора</label><input id="manageYear" type="number" min="1900" max="2100" value="2025"><p class="muted small">Каждый год хранится отдельно. Повторная загрузка того же вида ресурса за тот же год заменит предыдущую версию.</p></div>
+ <div id="uploadRows"></div>
+ <div class="panel note"><b>Как загружать</b><ol><li>Укажите год, к которому относится файл.</li><li>Выберите Excel-файл соответствующего вида.</li><li>Дождитесь сообщения об успешном импорте.</li><li>Вернитесь к обзору и выберите нужный год.</li></ol><p class="muted small">Поддерживаются исходные книги Excel с листом данных и многострочными заголовками, как в предоставленных файлах за 2025 год.</p></div>
+ <button id="clearBtn" class="dangerbtn">Удалить все локальные данные</button>
+</section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body></html>
