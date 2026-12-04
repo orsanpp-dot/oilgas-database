@@ -19,18 +19,33 @@
   <p class="install-lead">Для работы необходимо установить приложение на телефон. В браузере рабочий интерфейс и загрузка Excel недоступны.</p>
   <div id="androidInstall" class="hidden">
    <button id="installAppBtn" class="primarybtn install-main-btn">Установить приложение</button>
-   <p class="install-note">Откроется стандартное окно установки Android.</p>
+   <p class="install-note">Откроется системное подтверждение установки Android.</p>
   </div>
   <div id="iosInstall" class="hidden install-instructions">
-   <p>Если ссылка открылась внутри Telegram, WhatsApp или другого приложения, сначала откройте её в Safari.</p>
-   <div class="install-step"><span>1</span><div>Нажмите кнопку <b>«Поделиться»</b> в Safari.</div></div>
-   <div class="install-step"><span>2</span><div>Выберите <b>«На экран Домой»</b>.</div></div>
-   <div class="install-step"><span>3</span><div>Нажмите <b>«Добавить»</b>, затем запустите приложение с нового значка на экране.</div></div>
+   <p><b>Установка на iPhone выполняется через меню Safari.</b> Автоматического окна установки в iOS нет.</p>
+   <div class="install-step"><span>1</span><div>Нажмите в Safari кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх).</div></div>
+   <div class="install-step"><span>2</span><div>Прокрутите меню и выберите <b>«На экран Домой»</b>. Если пункта нет, откройте «Изменить действия».</div></div>
+   <div class="install-step"><span>3</span><div>Нажмите <b>«Добавить»</b>. Затем запускайте базу с появившегося значка, а не из вкладки Safari.</div></div>
+  </div>
+  <div id="iosInApp" class="hidden install-instructions">
+   <p><b>Ссылка открыта во встроенном браузере приложения.</b> Установить PWA отсюда нельзя.</p>
+   <div class="install-step"><span>1</span><div>Откройте меню <b>⋯</b> или кнопку «Поделиться» в этом окне.</div></div>
+   <div class="install-step"><span>2</span><div>Выберите <b>«Открыть в Safari»</b> / <b>«Открыть в браузере»</b>.</div></div>
+   <div class="install-step"><span>3</span><div>В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».</div></div>
+   <button id="copyInstallLink" class="secondarybtn install-copy-btn">Скопировать ссылку для Safari</button>
+   <p id="copyInstallStatus" class="install-note" aria-live="polite"></p>
   </div>
   <div id="androidManual" class="hidden install-instructions">
-   <p><b>Если кнопка установки не появилась:</b> откройте ссылку в Chrome, а не во встроенном браузере мессенджера.</p>
-   <div class="install-step"><span>1</span><div>Откройте меню браузера <b>⋮</b>.</div></div>
-   <div class="install-step"><span>2</span><div>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</div></div>
+   <p><b>Если кнопка установки не появилась:</b> откройте меню Chrome <b>⋮</b>.</p>
+   <div class="install-step"><span>1</span><div>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</div></div>
+  </div>
+  <div id="androidInApp" class="hidden install-instructions">
+   <p><b>Ссылка открыта во встроенном браузере мессенджера.</b> Он может не поддерживать установку PWA.</p>
+   <div class="install-step"><span>1</span><div>Откройте меню <b>⋯</b> в правом верхнем углу.</div></div>
+   <div class="install-step"><span>2</span><div>Выберите <b>«Открыть в Chrome»</b> или <b>«Открыть во внешнем браузере»</b>.</div></div>
+   <div class="install-step"><span>3</span><div>В Chrome нажмите «Установить приложение» либо меню ⋮ → «Добавить на главный экран».</div></div>
+   <button id="copyInstallLinkAndroid" class="secondarybtn install-copy-btn">Скопировать ссылку для Chrome</button>
+   <p id="copyInstallStatusAndroid" class="install-note" aria-live="polite"></p>
   </div>
   <div id="desktopInstall" class="hidden install-instructions">Откройте эту ссылку на iPhone или Android, чтобы установить приложение.</div>
   <div class="install-lock"><span>🔒</span> До установки данные Excel не загружаются и интерфейс базы недоступен.</div>
@@ -66,16 +81,27 @@
 <div id="pinGate" class="pin-gate hidden"><div class="pin-card"><div class="brandmark pin-mark">НГ</div><h1>Введите PIN-код</h1><p class="muted small">Для доступа к нефтегазовой базе</p><input id="unlockPinInput" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••"><div id="pinError" class="pin-error"></div><button id="unlockPinBtn" class="primarybtn">Разблокировать</button></div></div>
 <script>
 (function(){
- if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
- if(!window.__NG_PWA_STANDALONE__){
-  var ua=navigator.userAgent||'';var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);var android=/Android/i.test(ua);
-  if(ios){document.getElementById('iosInstall').classList.remove('hidden');}
-  else if(android){document.getElementById('androidManual').classList.remove('hidden');}
-  else{document.getElementById('desktopInstall').classList.remove('hidden');}
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__NG_INSTALL_PROMPT__=e;document.getElementById('androidManual').classList.add('hidden');document.getElementById('androidInstall').classList.remove('hidden');});
-  document.getElementById('installAppBtn').addEventListener('click',async function(){var prompt=window.__NG_INSTALL_PROMPT__;if(!prompt)return;prompt.prompt();try{await prompt.userChoice;}catch(e){}window.__NG_INSTALL_PROMPT__=null;});
-  window.addEventListener('appinstalled',function(){document.getElementById('installAppBtn').textContent='Приложение установлено';});
-  if(window.__NG_INSTALL_PROMPT__){document.getElementById('androidManual').classList.add('hidden');document.getElementById('androidInstall').classList.remove('hidden');}
+ var ua=navigator.userAgent||'';
+ var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+ var android=/Android/i.test(ua);
+ var inAppPattern=/Telegram|TGWebView|Instagram|FBAN|FBAV|FB_IAB|WhatsApp|MicroMessenger|Line\/|MAX(?:\/|\s)|VKAndroidApp|VKShare|Snapchat|Twitter|TikTok/i;
+ var inApp=inAppPattern.test(ua)||(android&&/;\s*wv\)/i.test(ua))||(ios&&/AppleWebKit/i.test(ua)&&!/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS/i.test(ua));
+ var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||document.referrer.indexOf('android-app://')===0;
+ window.__NG_PWA_STANDALONE__=!!standalone;
+ function show(id){var el=document.getElementById(id);if(el)el.classList.remove('hidden')}
+ function hide(id){var el=document.getElementById(id);if(el)el.classList.add('hidden')}
+ async function copyLink(statusId){var status=document.getElementById(statusId);try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(location.href)}else{var t=document.createElement('textarea');t.value=location.href;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy failed')}if(status)status.textContent='Ссылка скопирована. Вставьте её в Safari или Chrome.'}catch(e){if(status)status.textContent='Не удалось скопировать автоматически. Скопируйте адрес из строки браузера.'}}
+ var copyIOS=document.getElementById('copyInstallLink');if(copyIOS)copyIOS.addEventListener('click',function(){copyLink('copyInstallStatus')});
+ var copyAndroid=document.getElementById('copyInstallLinkAndroid');if(copyAndroid)copyAndroid.addEventListener('click',function(){copyLink('copyInstallStatusAndroid')});
+ if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(r){if(r.update)r.update().catch(function(){});}).catch(function(){});});}
+ if(!standalone){
+  document.documentElement.classList.add('install-mode');
+  if(ios){if(inApp)show('iosInApp');else show('iosInstall')}
+  else if(android){if(inApp)show('androidInApp');else show('androidManual')}
+  else show('desktopInstall');
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__NG_INSTALL_PROMPT__=e;if(android&&!inApp){hide('androidManual');show('androidInstall')}});
+  var installBtn=document.getElementById('installAppBtn');if(installBtn)installBtn.addEventListener('click',async function(){var prompt=window.__NG_INSTALL_PROMPT__;if(!prompt)return;prompt.prompt();try{var choice=await prompt.userChoice;if(choice&&choice.outcome==='accepted')installBtn.textContent='Установка подтверждена'}catch(e){}window.__NG_INSTALL_PROMPT__=null;});
+  window.addEventListener('appinstalled',function(){if(installBtn)installBtn.textContent='Приложение установлено'});
   return;
  }
  var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';x.onload=function(){var a=document.createElement('script');a.src='app.js';document.body.appendChild(a);};x.onerror=function(){var n=document.createElement('div');n.className='install-load-error';n.textContent='Не удалось загрузить модуль Excel. Подключитесь к интернету и перезапустите приложение.';document.body.appendChild(n);};document.body.appendChild(x);
