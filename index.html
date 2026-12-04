@@ -3,11 +3,39 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101a2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+(function(){var standalone=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true||document.referrer.startsWith("android-app://");window.__NG_PWA_STANDALONE__=!!standalone;if(!standalone){document.documentElement.classList.add("install-mode");window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__NG_INSTALL_PROMPT__=e;});}})();
+</script>
 <title>Нефтегазовая база</title><link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
 </head>
 <body>
+<section id="installGate" aria-labelledby="installTitle">
+ <div class="install-card">
+  <div class="install-logo">НГ</div>
+  <div class="eyebrow">УСТАНОВКА ПРИЛОЖЕНИЯ</div>
+  <h1 id="installTitle">Нефтегазовая база</h1>
+  <p class="install-lead">Для работы необходимо установить приложение на телефон. В браузере рабочий интерфейс и загрузка Excel недоступны.</p>
+  <div id="androidInstall" class="hidden">
+   <button id="installAppBtn" class="primarybtn install-main-btn">Установить приложение</button>
+   <p class="install-note">Откроется стандартное окно установки Android.</p>
+  </div>
+  <div id="iosInstall" class="hidden install-instructions">
+   <p>Если ссылка открылась внутри Telegram, WhatsApp или другого приложения, сначала откройте её в Safari.</p>
+   <div class="install-step"><span>1</span><div>Нажмите кнопку <b>«Поделиться»</b> в Safari.</div></div>
+   <div class="install-step"><span>2</span><div>Выберите <b>«На экран Домой»</b>.</div></div>
+   <div class="install-step"><span>3</span><div>Нажмите <b>«Добавить»</b>, затем запустите приложение с нового значка на экране.</div></div>
+  </div>
+  <div id="androidManual" class="hidden install-instructions">
+   <p><b>Если кнопка установки не появилась:</b> откройте ссылку в Chrome, а не во встроенном браузере мессенджера.</p>
+   <div class="install-step"><span>1</span><div>Откройте меню браузера <b>⋮</b>.</div></div>
+   <div class="install-step"><span>2</span><div>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</div></div>
+  </div>
+  <div id="desktopInstall" class="hidden install-instructions">Откройте эту ссылку на iPhone или Android, чтобы установить приложение.</div>
+  <div class="install-lock"><span>🔒</span> До установки данные Excel не загружаются и интерфейс базы недоступен.</div>
+ </div>
+</section>
 <header><div class="brand"><div class="brandmark">НГ</div><div><div class="brandtitle">Нефтегазовая база</div><div class="brandhint">Локальная справочная система</div></div><span class="offline"><i></i> Локально</span></div></header>
 <main>
 <section id="homeView">
@@ -36,5 +64,21 @@
 <nav class="bottomnav"><button id="navBack" class="navbtn" disabled>‹ Назад</button><button id="navSettings" class="navbtn">⚙ Настройки</button></nav>
 <div id="toast" class="toast hidden"></div>
 <div id="pinGate" class="pin-gate hidden"><div class="pin-card"><div class="brandmark pin-mark">НГ</div><h1>Введите PIN-код</h1><p class="muted small">Для доступа к нефтегазовой базе</p><input id="unlockPinInput" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••"><div id="pinError" class="pin-error"></div><button id="unlockPinBtn" class="primarybtn">Разблокировать</button></div></div>
-<script src="app.js"></script>
+<script>
+(function(){
+ if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+ if(!window.__NG_PWA_STANDALONE__){
+  var ua=navigator.userAgent||'';var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);var android=/Android/i.test(ua);
+  if(ios){document.getElementById('iosInstall').classList.remove('hidden');}
+  else if(android){document.getElementById('androidManual').classList.remove('hidden');}
+  else{document.getElementById('desktopInstall').classList.remove('hidden');}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__NG_INSTALL_PROMPT__=e;document.getElementById('androidManual').classList.add('hidden');document.getElementById('androidInstall').classList.remove('hidden');});
+  document.getElementById('installAppBtn').addEventListener('click',async function(){var prompt=window.__NG_INSTALL_PROMPT__;if(!prompt)return;prompt.prompt();try{await prompt.userChoice;}catch(e){}window.__NG_INSTALL_PROMPT__=null;});
+  window.addEventListener('appinstalled',function(){document.getElementById('installAppBtn').textContent='Приложение установлено';});
+  if(window.__NG_INSTALL_PROMPT__){document.getElementById('androidManual').classList.add('hidden');document.getElementById('androidInstall').classList.remove('hidden');}
+  return;
+ }
+ var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';x.onload=function(){var a=document.createElement('script');a.src='app.js';document.body.appendChild(a);};x.onerror=function(){var n=document.createElement('div');n.className='install-load-error';n.textContent='Не удалось загрузить модуль Excel. Подключитесь к интернету и перезапустите приложение.';document.body.appendChild(n);};document.body.appendChild(x);
+})();
+</script>
 </body></html>

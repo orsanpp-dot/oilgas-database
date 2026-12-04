@@ -1,1 +1,16 @@
-{"name":"Нефтегазовая база","short_name":"НГ база","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#0b1220","theme_color":"#101a2b","lang":"ru","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "id": "./",
+  "name": "Нефтегазовая база",
+  "short_name": "НГ база",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0b1220",
+  "theme_color": "#101a2b",
+  "lang": "ru",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
