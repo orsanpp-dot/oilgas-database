@@ -1,4 +1,4 @@
-const CACHE='ng-base-v16';
+const CACHE='ng-base-v17';
 const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const XLSX='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS);try{const r=await fetch(XLSX,{mode:'cors'});if(r.ok)await c.put(XLSX,r)}catch(_){}await self.skipWaiting()})()));

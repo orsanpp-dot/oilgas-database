@@ -69,6 +69,11 @@
  <div class="panel"><label for="uploadYear">Год данных</label><select id="uploadYear"></select><p class="muted small">Выберите год и загрузите соответствующую книгу Excel. Повторный импорт заменит файл этого вида за выбранный год.</p></div>
  <div id="uploadRows"></div>
 </section>
+<section id="statisticsView" class="hidden">
+ <div class="eyebrow">АНАЛИТИКА ПО НЕДРОПОЛЬЗОВАТЕЛЮ</div><h1>Статистика</h1>
+ <div class="panel"><label for="statsCompanyInput">Недропользователь</label><div class="searchbox"><span>⌕</span><input id="statsCompanyInput" placeholder="Введите название предприятия" autocomplete="off"></div><button id="statsSearchBtn" class="primarybtn searchbtn">Найти</button><div id="statsSearchResults" class="stats-search-results"></div></div>
+ <div id="statsContent"></div>
+</section>
 <section id="settingsView" class="hidden">
  <div class="eyebrow">ПАРАМЕТРЫ ПРИЛОЖЕНИЯ</div><h1>Настройки</h1>
  <div class="panel"><div class="subhead firsthead">Годы данных</div><label for="settingsYearSelect">Выберите год</label><select id="settingsYearSelect"></select><button id="removeYearBtn" class="dangerbtn">Удалить выбранный год и его данные</button><div class="yearadd" style="margin-top:14px"><input id="newYearInput" type="number" min="1900" max="2100" placeholder="Например, 2027"><button id="addYearBtn" class="primarybtn">Добавить год</button></div><div class="muted small yearList" id="yearList"></div></div>
@@ -76,7 +81,7 @@
  <div class="panel"><div class="subhead firsthead">Защита приложения</div><div class="muted small" id="pinStatus">PIN-код не установлен.</div><label for="newPinInput" style="margin-top:12px">Новый PIN-код (6 цифр)</label><input id="newPinInput" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" placeholder="••••••"><label for="confirmPinInput" style="margin-top:12px">Повторите PIN-код</label><input id="confirmPinInput" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" placeholder="••••••"><button id="savePinBtn" class="primarybtn" style="width:100%;margin-top:12px">Установить PIN-код</button></div>
 </section>
 </main>
-<nav class="bottomnav"><button id="navBack" class="navbtn" disabled>‹ Назад</button><button id="navSettings" class="navbtn">⚙ Настройки</button></nav>
+<nav class="bottomnav"><button id="navBack" class="navbtn" disabled>‹ Назад</button><button id="navStatistics" class="navbtn">▦ Статистика</button><button id="navSettings" class="navbtn">⚙ Настройки</button></nav>
 <div id="toast" class="toast hidden"></div>
 <div id="pinGate" class="pin-gate hidden"><div class="pin-card"><div class="brandmark pin-mark">НГ</div><h1>Введите PIN-код</h1><p class="muted small">Для доступа к нефтегазовой базе</p><input id="unlockPinInput" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••"><div id="pinError" class="pin-error"></div><button id="unlockPinBtn" class="primarybtn">Разблокировать</button></div></div>
 <script>
